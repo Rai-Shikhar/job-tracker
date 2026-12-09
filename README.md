@@ -23,9 +23,9 @@ Works in Chrome, Edge, Brave, Opera, Vivaldi, Arc and Firefox 121+ (Manifest V3)
 
 Store listings are on their way. Until then, install it from this repository:
 
-1. Download `job-tracker-2.0.0.zip` from the [latest release](https://github.com/Rai-Shikhar/job-tracker/releases/latest) and unzip it somewhere permanent (or `git clone` this repository and use its `extension` folder).
-2. **Chrome, Edge, Brave and other Chromium browsers:** open `chrome://extensions` (or `edge://extensions`, `brave://extensions`…), turn on **Developer mode**, click **Load unpacked** and choose the unzipped folder (the one with `manifest.json` in it).
-3. **Firefox:** open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on** and pick its `manifest.json`. A temporary add-on is removed when Firefox restarts.
+1. Open the [latest release](https://github.com/Rai-Shikhar/job-tracker/releases/latest), download **Source code (zip)** and unzip it somewhere permanent (or `git clone` this repository).
+2. **Chrome, Edge, Brave and other Chromium browsers:** open `chrome://extensions` (or `edge://extensions`, `brave://extensions`…), turn on **Developer mode**, click **Load unpacked** and choose the `extension` folder inside it.
+3. **Firefox:** open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on** and pick `extension/manifest.json`. A temporary add-on is removed when Firefox restarts.
 4. Pin Job Tracker from the puzzle-piece menu.
 
 After changing any file, press the reload arrow on the extension's card, then reload the job pages you already have open.

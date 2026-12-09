@@ -1,0 +1,416 @@
+/* board.css — layout for the full-page board. Colours, fonts, plates and
+   shared pieces (avatar, pipeline bar, buttons) live in base.css. */
+
+body {
+  min-height: 100vh;
+  padding: 10px 16px 0;
+  font-size: 12px;
+}
+
+/* -------------------------------- header ------------------------------- */
+/* The page title runs edge to edge, huge, like a poster headline. Everything
+   else sits in a row of small tags under a hairline. */
+
+.board-top {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 10px 16px;
+  max-width: 1600px;
+  margin: 0 auto 16px;
+}
+
+.board-title {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 0 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.board-top .brand {
+  grid-column: 1 / -1;
+  display: block;
+  margin: 26px 0 8px;
+  padding: 0;
+  background: none;
+  font: 700 clamp(48px, 14.6vw, 234px)/0.8 var(--display);
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.board-top .brand::before {
+  display: none;
+}
+
+/* a red full stop after the headline */
+.board-top .brand::after {
+  content: "";
+  display: inline-block;
+  width: 0.13em;
+  height: 0.13em;
+  margin-left: 0.04em;
+  background: var(--accent);
+}
+
+/* a dictionary-style line under the headline */
+.summary {
+  margin: 0;
+  color: var(--dim);
+}
+
+.summary::before {
+  content: "[ JOB TRACKER ], NOUN — ";
+  color: var(--accent);
+}
+
+.summary:empty {
+  display: none;
+}
+
+.board-tools {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.search {
+  flex: 1;
+  max-width: 360px;
+  margin-right: auto;
+  padding: 6px 8px 5px;
+  border: 1px solid var(--rule);
+  border-radius: 0;
+  background: var(--bg);
+}
+
+.search::placeholder {
+  color: var(--faint);
+}
+
+.search:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+
+.board-tools .ghost,
+.backup-anchor .ghost {
+  padding: 6px 9px 5px;
+  font-size: 12px;
+}
+
+.board-tools .theme-toggle {
+  width: 26px;
+  height: 25px;
+}
+
+.board-top .pipeline,
+.board-top .message,
+.board-top .reminder {
+  grid-column: 1 / -1;
+}
+
+.board-top .reminder {
+  margin: 0;
+}
+
+.backup-anchor {
+  position: relative;
+  display: inline-flex;
+}
+
+.backup-anchor .backup-panel {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 20;
+  width: 320px;
+}
+
+.board-top .pipeline {
+  height: 8px;
+}
+
+/* ------------------------------- columns ------------------------------- */
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(240px, 1fr));
+  gap: 8px;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 0 0 40px;
+  overflow-x: auto;
+}
+
+.column {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 360px;
+  border: 1px solid var(--rule);
+  background:
+    linear-gradient(var(--accent), var(--accent)) left -1px top -1px / 5px 5px no-repeat,
+    linear-gradient(var(--accent), var(--accent)) right -1px top -1px / 5px 5px no-repeat,
+    var(--plate);
+}
+
+.column.over {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--rule) 60%, var(--bg));
+}
+
+.column-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0;
+  padding: 12px 10px 10px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.column-name {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  color: var(--ink);
+  font: 700 26px/0.9 var(--display);
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.column-name .icon {
+  display: none;
+}
+
+.column-count {
+  color: var(--accent);
+  font: 400 12px/1 var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.column-count::before {
+  content: "(";
+}
+
+.column-count::after {
+  content: ")";
+}
+
+/* a stage marker: a strip of ink at the column head, as strong as the stage */
+.column-head {
+  box-shadow: inset 0 3px 0 var(--st);
+}
+
+.cards {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 8px;
+  list-style: none;
+  counter-reset: card;
+}
+
+.column-empty {
+  margin: 8px 8px 0;
+  padding: 18px 8px;
+  border: 1px dashed var(--rule-hi);
+  color: var(--faint);
+  text-align: center;
+}
+
+.column-empty::before {
+  content: "[ ";
+}
+
+.column-empty::after {
+  content: " ]";
+}
+
+/* --------------------------------- card -------------------------------- */
+
+.card {
+  position: relative;
+  padding: 10px 10px 7px;
+  border: 1px solid var(--rule);
+  background: var(--bg);
+  cursor: grab;
+  transition: border-color 120ms;
+}
+
+.card::before {
+  content: counter(card, decimal-leading-zero) ".";
+  counter-increment: card;
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  color: var(--faint);
+}
+
+.card:hover {
+  border-color: var(--rule-hi);
+}
+
+.card:hover::before {
+  color: var(--accent);
+}
+
+.card:active {
+  cursor: grabbing;
+}
+
+.card.dragging {
+  opacity: 0.35;
+}
+
+.card-head {
+  display: flex;
+  gap: 10px;
+  padding-right: 30px;
+}
+
+.card-words {
+  min-width: 0;
+}
+
+.job-title {
+  color: var(--ink);
+  font: 700 16px/1 var(--display);
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+a.job-title:hover {
+  color: var(--accent);
+}
+
+.job-sub {
+  margin: 4px 0 0;
+  color: var(--dim);
+  overflow-wrap: anywhere;
+}
+
+.card .job-time {
+  margin-top: 10px;
+}
+
+.card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px solid var(--rule);
+}
+
+.move {
+  max-width: 130px;
+  padding: 3px 4px 2px;
+  border: 0;
+  border-radius: 0;
+  background: var(--rule);
+  color: var(--ink);
+  font: 400 10px/1.2 var(--mono);
+  cursor: pointer;
+}
+
+.move:hover,
+.move:focus {
+  background: var(--ink);
+  color: var(--on-ink);
+  outline: none;
+}
+
+.move option {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.board-empty {
+  max-width: 520px;
+  margin: 10px auto 60px;
+  padding: 16px;
+  border: 1px dashed var(--rule-hi);
+  color: var(--dim);
+  text-align: center;
+  text-transform: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* the headline gets the red highlight sweep once the intro is over */
+  .board-top .brand {
+    background: linear-gradient(var(--accent), var(--accent)) no-repeat left center / 0% 100%;
+  }
+
+  html.intro-done .board-top .brand {
+    animation: highlight 1.7s cubic-bezier(0.7, 0, 0.2, 1) 0.2s both;
+  }
+
+  /* the columns develop in a few hard steps, like a print in the tray */
+  html.intro-done .columns {
+    animation: develop-in 700ms steps(6, end) 0.1s both;
+  }
+
+  /* the pipeline bar fills from the left */
+  html.intro-done .board-top .pipeline {
+    animation: fill-in 900ms cubic-bezier(0.6, 0, 0.2, 1) 0.5s both;
+  }
+
+  @keyframes develop-in {
+    from {
+      opacity: 0;
+      filter: blur(6px);
+    }
+  }
+
+  @keyframes fill-in {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+  }
+
+  /* cards pick up red registration marks under the mouse */
+  .card:hover {
+    background:
+      linear-gradient(var(--accent), var(--accent)) left -1px top -1px / 4px 4px no-repeat,
+      linear-gradient(var(--accent), var(--accent)) right -1px top -1px / 4px 4px no-repeat,
+      linear-gradient(var(--accent), var(--accent)) left -1px bottom -1px / 4px 4px no-repeat,
+      linear-gradient(var(--accent), var(--accent)) right -1px bottom -1px / 4px 4px no-repeat,
+      var(--bg);
+  }
+}
+
+@media (max-width: 700px) {
+  body {
+    padding: 8px 10px 0;
+  }
+
+  .board-tools {
+    flex-wrap: wrap;
+  }
+
+  .search {
+    flex-basis: 100%;
+    max-width: none;
+  }
+
+  .columns {
+    grid-template-columns: repeat(5, 82vw);
+    scroll-snap-type: x mandatory;
+  }
+
+  .column {
+    scroll-snap-align: start;
+  }
+}

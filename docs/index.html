@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job Tracker</title>
+<meta name="description" content="A browser extension that saves job postings in one click and keeps every application on a board. Your data stays in your browser.">
+<style>
+@import url("https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@700&family=Geist+Mono:wght@400&display=swap");
+:root{color-scheme:dark;--bg:#050505;--ink:#ededea;--dim:#8a8a87;--rule:#1d1d1d;--red:#ef4130}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.mono{font:400 12px/1.4 "Geist Mono",ui-monospace,monospace;text-transform:uppercase}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px max(4vw,16px)}
+.tag{display:inline-flex;align-items:center;gap:8px;padding:5px 8px 4px 6px;background:var(--rule)}
+.tag::before{content:"";width:8px;height:8px;background:var(--red)}
+header a{color:var(--ink);text-decoration:none;padding:5px 8px 4px;background:var(--rule)}
+header a:hover{background:var(--ink);color:var(--bg)}
+.hero{padding:clamp(24px,5vw,64px) max(4vw,16px) 0;max-width:1400px;margin:0 auto}
+h1{margin:0;font:700 clamp(56px,13.2vw,200px)/.8 "Chakra Petch","Arial Narrow",sans-serif;letter-spacing:-.045em;text-transform:uppercase;white-space:nowrap}
+h1 span{color:var(--red)}
+.def{margin:18px 0 0;color:var(--dim)}.def b{color:var(--red);font-weight:400}
+.row{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:start;margin-top:28px;padding-top:20px;border-top:1px solid var(--rule)}
+.lead{font-size:clamp(18px,2vw,22px);line-height:1.45;margin:0 0 18px;max-width:34ch}
+.cta{display:flex;flex-wrap:wrap;gap:6px}
+.btn{display:inline-flex;justify-content:space-between;gap:24px;min-height:44px;align-items:center;padding:0 14px;background:var(--red);color:#fff;text-decoration:none}
+.btn::after{content:"→"}.btn.ghost{background:var(--rule);color:var(--ink)}.btn.ghost::after{content:"↗"}
+.btn:hover{background:var(--ink);color:var(--bg)}
+ol{margin:0;padding:0;list-style:none;counter-reset:s}
+ol li{counter-increment:s;display:grid;grid-template-columns:2.6em 1fr;padding:10px 0;border-bottom:1px solid var(--rule)}
+ol li::before{content:counter(s,decimal-leading-zero)".";color:var(--red)}
+.shot{margin:36px 0 0;border:1px solid var(--rule)}.shot img{display:block;width:100%;height:auto}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--rule);margin-top:36px;border:1px solid var(--rule)}
+.grid div{background:var(--bg);padding:18px}
+.grid h2{margin:0 0 6px;font:700 22px/1 "Chakra Petch","Arial Narrow",sans-serif;text-transform:uppercase}
+.grid p{margin:0;color:var(--dim);font-size:15px}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:24px max(4vw,16px);margin-top:48px;border-top:1px solid var(--rule);color:var(--dim)}
+footer a{color:var(--ink)}
+@media(max-width:760px){.row,.grid{grid-template-columns:minmax(0,1fr)}h1{white-space:normal}}
+</style>
+</head>
+<body>
+<header class="mono"><span class="tag">Job Tracker v2.0</span><a href="privacy.html">Privacy</a></header>
+
+<main class="hero">
+  <h1>Job Tracker<span>.</span></h1>
+  <p class="def mono"><b>[ Job Tracker ], noun —</b> a browser extension that keeps every job you apply to on one board.</p>
+
+  <div class="row">
+    <div>
+      <p class="lead">Open any job posting. A small card offers to save it, with the title, company, location and link already filled in.</p>
+      <div class="cta mono">
+        <a class="btn" href="https://github.com/Rai-Shikhar/job-tracker/releases/latest">Download</a>
+        <a class="btn ghost" href="https://github.com/Rai-Shikhar/job-tracker">Source on GitHub</a>
+      </div>
+    </div>
+    <ol class="mono">
+      <li>Download and unzip</li>
+      <li>Open chrome://extensions, turn on developer mode</li>
+      <li>Load unpacked, choose the folder</li>
+      <li>Open a job posting and save it</li>
+    </ol>
+  </div>
+
+  <figure class="shot"><img src="board.png" width="1280" height="800" alt="The Job Tracker board with saved jobs in five stage columns"></figure>
+
+  <section class="grid">
+    <div><h2>One click</h2><p>Reads LinkedIn, Indeed, Naukri, Glassdoor, Internshala, Greenhouse, Lever, Workday and most company career pages.</p></div>
+    <div><h2>One board</h2><p>Saved, Applied, Interview, Offer, Rejected. Drag to move, with a nudge when it is time to follow up.</p></div>
+    <div><h2>Yours only</h2><p>Stored in your browser. No account, no server, no tracking. Back up to a file whenever you like.</p></div>
+  </section>
+</main>
+
+<footer class="mono"><span>Built by Shikhar Rai</span><a href="privacy.html">Privacy policy</a></footer>
+</body>
+</html>

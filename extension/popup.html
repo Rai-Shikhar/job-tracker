@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Job Tracker</title>
+    <script src="theme.js"></script>
+    <link rel="stylesheet" href="base.css" />
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <canvas class="fx" id="fx" aria-hidden="true"></canvas>
+    <header class="top">
+      <h1 class="brand">Job Tracker</h1>
+      <button class="theme-toggle" id="theme-toggle" type="button">
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" /></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8 8 0 0 1 9.8 4a8 8 0 1 0 10.2 10.2z" /></svg>
+      </button>
+      <div class="tabs" role="tablist" aria-label="Views">
+        <button class="tab" id="tab-current" role="tab" type="button" aria-selected="true" aria-controls="panel-current">
+          This page
+        </button>
+        <button class="tab" id="tab-saved" role="tab" type="button" aria-selected="false" aria-controls="panel-saved" tabindex="-1">
+          Saved <span class="count" id="saved-count">0</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <!-- Shown only when the browser hasn't allowed Job Tracker on job pages -->
+      <div class="access plate" id="access" hidden>
+        <p id="access-text">The save card can't appear on job pages by itself yet. This browser needs your OK first.</p>
+        <button class="access-button" id="access-button" type="button">Allow on all sites</button>
+      </div>
+
+      <!-- ============ This page ============ -->
+      <section class="panel plate" id="panel-current" role="tabpanel" aria-labelledby="tab-current">
+        <div class="source-row">
+          <p class="source" id="source" data-tone="info">Reading this page…</p>
+          <span class="stamp" id="stamp" hidden></span>
+        </div>
+
+        <form id="job-form" novalidate>
+          <div class="record-head">
+            <span id="avatar-slot"></span>
+            <textarea class="title-input" id="field-title" name="title" rows="1" maxlength="300" placeholder="Job title" aria-label="Job title" required></textarea>
+          </div>
+
+          <div class="facts">
+            <label for="field-company">Company</label>
+            <input id="field-company" name="company" type="text" maxlength="200" autocomplete="off" placeholder="Add a company" />
+
+            <label for="field-location">Location</label>
+            <input id="field-location" name="location" type="text" maxlength="200" autocomplete="off" placeholder="Add a location" />
+
+            <label for="field-url">Link</label>
+            <input id="field-url" name="url" type="url" maxlength="2000" autocomplete="off" spellcheck="false" placeholder="https://" />
+          </div>
+
+          <fieldset class="stage">
+            <legend>Stage</legend>
+            <div class="stage-track" id="stage-track"></div>
+          </fieldset>
+
+          <button class="primary" id="save-button" type="submit">Save job</button>
+          <p class="message" id="save-message" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <!-- ============ Saved list ============ -->
+      <section class="panel plate" id="panel-saved" role="tabpanel" aria-labelledby="tab-saved" hidden>
+        <p class="reminder" id="reminder" hidden>
+          <span id="reminder-text"></span>
+          <button class="link" id="reminder-button" type="button">Back up now</button>
+        </p>
+        <div class="pipeline" id="pipeline" hidden></div>
+        <div class="filters" id="filters" role="group" aria-label="Filter by stage"></div>
+        <input class="search" id="filter" type="search" placeholder="Search title, company or location" aria-label="Search saved jobs" />
+
+        <ul class="jobs" id="job-list"></ul>
+        <p class="empty" id="empty-state" hidden></p>
+
+        <footer class="list-footer">
+          <p class="muted-note" id="muted-note" hidden>
+            <span id="muted-text"></span>
+            <button class="link" id="reset-muted" type="button">Turn back on</button>
+          </p>
+          <div class="footer-row">
+            <span class="message" id="list-message" role="status" aria-live="polite"></span>
+            <button class="ghost" id="board-button" type="button">Open board</button>
+            <span id="backup-slot"></span>
+            <button class="ghost" id="export-button" type="button">Export CSV</button>
+          </div>
+          <div id="backup-panel-slot"></div>
+        </footer>
+      </section>
+    </main>
+
+    <script src="intro.js"></script>
+    <script src="fx.js"></script>
+    <script src="shared.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

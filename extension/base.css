@@ -1,0 +1,724 @@
+/* base.css — fonts, colours and the pieces shared by the popup and the board.
+ *
+ * Look: a photographic darkroom. One ink colour (safelight red) on black,
+ * blocky chamfered display type, small uppercase monospace for everything
+ * else, square corners, thin rules, [ bracketed ] labels, 01. numbering and
+ * arrows. Day mode is the same system in black ink on white paper.
+ */
+
+@font-face {
+  font-family: "JT Display";
+  src: url("fonts/chakra-petch-700.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JT Mono";
+  src: url("fonts/geist-mono-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JT Mono";
+  src: url("fonts/geist-mono-600.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+
+/* Night. theme.js sets data-theme on <html>. White type on black, grey for
+   structure, and safelight red only where the eye should land. */
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --display: "JT Display", "Arial Narrow", Impact, sans-serif;
+  --mono: "JT Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --bg: #050505;
+  --ink: #ededea;        /* type: a soft white, easier on the eye than pure */
+  --on-ink: #050505;
+  --accent: #ef4130;     /* safelight red: used sparingly */
+  --on-accent: #ffffff;
+  --rule: #1d1d1d;       /* lines and label boxes */
+  --rule-hi: #343434;
+  --dim: color-mix(in srgb, var(--ink) 58%, var(--bg));
+  --faint: color-mix(in srgb, var(--ink) 34%, var(--bg));
+  --plate: rgba(5, 5, 5, 0.84);
+
+  /* read by fx.js */
+  --fx-bg: #050505;
+  --fx-a: #ef4130;
+  --fx-b: #1a1a1a;
+  --fx-strength: 0.42;
+  --fx-grain: 0.035;
+  --fx-light: 0;
+
+  /* Stages: greys that brighten as a job moves on; an offer is the red one. */
+  --st-saved: #4a4a48;
+  --st-applied: #8a8a86;
+  --st-interviewing: #cfcfcb;
+  --st-offer: var(--accent);
+  --st-rejected: #3a3a38;
+}
+
+/* Day: black ink on white paper, with the same touches of red. */
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --bg: #ffffff;
+  --ink: #0b0b0b;
+  --on-ink: #ffffff;
+  --accent: #e5352a;
+  --on-accent: #ffffff;
+  --rule: #ececec;
+  --rule-hi: #d2d2d2;
+  --plate: rgba(255, 255, 255, 0.88);
+
+  --fx-bg: #ffffff;
+  --fx-a: #e5352a;
+  --fx-b: #e9e9e9;
+  --fx-strength: 0.5;
+  --fx-grain: 0.028;
+  --fx-light: 1;
+
+  --st-saved: #c4c4c4;
+  --st-applied: #8c8c8c;
+  --st-interviewing: #3c3c3c;
+  --st-offer: var(--accent);
+  --st-rejected: #d9d9d9;
+}
+
+[data-status="Saved"] { --st: var(--st-saved); }
+[data-status="Applied"] { --st: var(--st-applied); }
+[data-status="Interviewing"] { --st: var(--st-interviewing); }
+[data-status="Offer"] { --st: var(--st-offer); }
+[data-status="Rejected"] { --st: var(--st-rejected); }
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+}
+
+body {
+  position: relative;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 11px/1.4 var(--mono);
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  -webkit-font-smoothing: antialiased;
+}
+
+.fx {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 600ms ease;
+  pointer-events: none;
+}
+
+.fx.ready {
+  opacity: 1;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+:focus-visible {
+  outline: 1px solid var(--ink);
+  outline-offset: 2px;
+}
+
+::placeholder {
+  color: var(--faint);
+  opacity: 1;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+/* ------------------------------ plates ------------------------------ */
+/* A plate is a block on the grid: a hairline rule and four small
+   registration squares at its corners. */
+
+.plate {
+  position: relative;
+  border: 1px solid var(--rule);
+  background:
+    linear-gradient(var(--accent), var(--accent)) left -1px top -1px / 5px 5px no-repeat,
+    linear-gradient(var(--accent), var(--accent)) right -1px top -1px / 5px 5px no-repeat,
+    linear-gradient(var(--accent), var(--accent)) left -1px bottom -1px / 5px 5px no-repeat,
+    linear-gradient(var(--accent), var(--accent)) right -1px bottom -1px / 5px 5px no-repeat,
+    var(--plate);
+}
+
+/* a small label in a dark box, like a darkroom tray tag */
+.tag {
+  display: inline-block;
+  padding: 3px 6px 2px;
+  background: var(--rule);
+  color: var(--ink);
+  line-height: 1;
+}
+
+/* ------------------------------- brand mark ------------------------------- */
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  padding: 4px 7px 3px 5px;
+  background: var(--rule);
+  color: var(--ink);
+  font: 400 11px/1 var(--mono);
+  white-space: nowrap;
+}
+
+/* a small square, like the "recording" light on a darkroom timer */
+.brand::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  background: var(--accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .brand::before {
+    animation: blink 2.4s steps(1, end) infinite;
+  }
+
+  @keyframes blink {
+    50% {
+      opacity: 0.25;
+    }
+  }
+}
+
+.brand .icon {
+  display: none; /* the square replaces the briefcase in this look */
+}
+
+/* ------------------------------- buttons ------------------------------- */
+/* Every control is a tag: a filled dark box; on hover it inverts. */
+
+.ghost,
+.link {
+  flex: none;
+  padding: 5px 8px 4px;
+  border: 0;
+  border-radius: 0;
+  background: var(--rule);
+  color: var(--ink);
+  font: 400 11px/1 var(--mono);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 120ms, color 120ms;
+}
+
+.ghost:hover:not(:disabled),
+.ghost[aria-expanded="true"],
+.link:hover {
+  background: var(--ink);
+  color: var(--on-ink);
+}
+
+/* the one big action: a full ink bar, label left, arrow right */
+.primary {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 11px 12px 10px;
+  border: 1px solid var(--accent);
+  border-radius: 0;
+  background: var(--accent);
+  color: var(--on-accent);
+  font: 600 12px/1 var(--mono);
+  text-align: left;
+  transition: background 120ms, color 120ms;
+}
+
+.primary::after {
+  content: "→";
+  font-weight: 400;
+  transition: transform 160ms;
+}
+
+.primary:hover:not(:disabled) {
+  background: transparent;
+  color: var(--accent);
+}
+
+.primary:hover:not(:disabled)::after {
+  transform: translateX(4px);
+}
+
+.delete {
+  flex: none;
+  padding: 3px 5px 2px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--faint);
+  font: 400 10px/1 var(--mono);
+  transition: color 120ms, background 120ms;
+}
+
+.delete:hover,
+.delete[data-armed="true"] {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.message {
+  margin: 0;
+  color: var(--ink);
+}
+
+.message::before {
+  content: "→ ";
+  color: var(--accent);
+}
+
+.message:empty {
+  display: none;
+}
+
+.message[data-tone="error"] {
+  color: var(--accent);
+}
+
+.message[data-tone="error"]::before {
+  content: "[ ERROR ] ";
+}
+
+/* -------------------------------- avatar ------------------------------- */
+/* The company's initial in the display face, in a ruled square. */
+
+.avatar {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--rule-hi);
+  background: var(--bg);
+  color: var(--ink);
+  font: 700 18px/1 var(--display);
+  overflow: hidden;
+  user-select: none;
+}
+
+/* the site's own icon, printed in the ink colour */
+.avatar img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 6px;
+  background: var(--bg);
+  object-fit: contain;
+  filter: grayscale(1) contrast(1.2);
+  mix-blend-mode: luminosity;
+}
+
+/* ----------------------------- stage track ----------------------------- */
+/* Small squares joined by a hairline; filled up to the current stage. */
+
+.track {
+  display: flex;
+  align-items: center;
+}
+
+.step {
+  position: relative;
+  width: 9px;
+  height: 9px;
+  margin: 0 0 0 16px;
+  padding: 0;
+  border: 1px solid var(--rule-hi);
+  border-radius: 0;
+  background: transparent;
+}
+
+.step:first-child {
+  margin-left: 0;
+}
+
+.step:not(:first-child):not(.reject)::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 1px);
+  width: 16px;
+  height: 1px;
+  background: var(--rule-hi);
+}
+
+.step::after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+}
+
+.step.done,
+.step.done:not(.reject)::before {
+  border-color: var(--ink);
+  background: var(--ink);
+}
+
+/* the stage the job is in now */
+.step.done[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.step:hover {
+  border-color: var(--ink);
+}
+
+/* Rejected is an exit, not a step: an × set apart. */
+.step.reject {
+  margin-left: 14px;
+  border: 0;
+}
+
+.step.reject::before {
+  content: "×";
+  position: absolute;
+  inset: -4px -2px;
+  color: var(--faint);
+  font: 400 13px/1 var(--mono);
+  text-align: center;
+}
+
+.step.reject.done::before {
+  color: var(--accent);
+}
+
+/* ------------------------------ pipeline ------------------------------- */
+
+.pipeline {
+  display: flex;
+  gap: 2px;
+  height: 6px;
+  overflow: hidden;
+}
+
+.pipeline-segment {
+  min-width: 6px;
+  background: var(--st);
+}
+
+.pipeline-segment[data-status="Rejected"] {
+  background: repeating-linear-gradient(-45deg, var(--st) 0 2px, transparent 2px 4px);
+}
+
+/* --------------------------- job timing line --------------------------- */
+
+.job-time {
+  margin: 2px 0 0;
+  color: var(--dim);
+}
+
+.job-time[data-stale="true"] {
+  color: var(--accent);
+}
+
+.job-time[data-stale="true"]::before {
+  content: "[ ! ] ";
+}
+
+/* ------------------------------ the stamp ------------------------------ */
+/* Saved: the stage printed in an inverted bracket. */
+
+.stamp {
+  display: inline-block;
+  padding: 4px 7px 3px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font: 600 11px/1 var(--mono);
+}
+
+.stamp::before {
+  content: "[ ";
+}
+
+.stamp::after {
+  content: " ]";
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stamp.fresh {
+    animation: develop 900ms steps(6, end);
+  }
+
+  /* like a print coming up in the tray: it appears in a few hard steps */
+  @keyframes develop {
+    from {
+      opacity: 0;
+      filter: blur(2px);
+    }
+  }
+}
+
+/* ------------------------- backup and restore ------------------------- */
+
+.backup-panel {
+  padding: 12px;
+  border: 1px solid var(--rule-hi);
+  background: var(--bg);
+  text-align: left;
+}
+
+.backup-note {
+  margin: 0 0 12px;
+  color: var(--dim);
+  line-height: 1.5;
+  text-transform: none;
+}
+
+.backup-actions {
+  display: flex;
+  gap: 4px;
+}
+
+.backup-actions .ghost {
+  flex: 1;
+  padding: 7px 8px 6px;
+}
+
+.reminder {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  margin: 0 0 10px;
+  padding: 7px 8px 6px;
+  border: 1px dashed var(--rule-hi);
+  color: var(--ink);
+}
+
+.reminder::before {
+  content: "[ ! ]";
+  color: var(--accent);
+}
+
+/* --------------------------- day / night switch -------------------------- */
+
+.theme-toggle {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 23px;
+  height: 21px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: var(--rule);
+  color: var(--ink);
+  transition: background 120ms, color 120ms;
+}
+
+.theme-toggle:hover {
+  background: var(--ink);
+  color: var(--on-ink);
+}
+
+.theme-toggle svg {
+  width: 13px;
+  height: 13px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+}
+
+.theme-toggle .icon-moon,
+:root[data-theme="dark"] .theme-toggle .icon-sun {
+  display: none;
+}
+
+:root[data-theme="dark"] .theme-toggle .icon-moon {
+  display: block;
+}
+
+/* ---------------------------------- icons -------------------------------- */
+
+.icon {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--rule-hi) transparent;
+}
+
+/* ---------------------------- title sequence ---------------------------- */
+/* intro.js shows a few motivation lines before the page appears. */
+
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-content: center;
+  padding: 24px;
+  background: var(--bg);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.intro-tag {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 7px 3px 5px;
+  background: var(--rule);
+  color: var(--ink);
+  font: 400 11px/1 var(--mono);
+}
+
+.intro-tag::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  background: var(--accent);
+}
+
+.intro-line {
+  margin: 0;
+  max-width: 14ch;
+  font: 700 30px/0.92 var(--display);
+  letter-spacing: -0.03em;
+  text-align: center;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.intro-board .intro-line {
+  font-size: clamp(44px, 8.5vw, 150px);
+}
+
+/* a red block cursor after the line */
+.intro-line::after {
+  content: "";
+  display: inline-block;
+  width: 0.42em;
+  height: 0.7em;
+  margin-left: 0.08em;
+  background: var(--accent);
+  animation: cursor-blink 0.9s linear infinite;
+}
+
+/* each line comes in with a quick flicker, like a tube lighting up */
+.intro-line.flash {
+  animation: flicker 300ms steps(1, end);
+}
+
+@keyframes flicker {
+  0% { opacity: 0; }
+  15% { opacity: 1; }
+  30% { opacity: 0.15; }
+  45% { opacity: 1; }
+  60% { opacity: 0.4; }
+  75% { opacity: 1; }
+}
+
+@keyframes cursor-blink {
+  0%, 55% { opacity: 1; }
+  56%, 100% { opacity: 0; }
+}
+
+/* a thin red progress line along the bottom */
+.intro-bar {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: 100%;
+  background: var(--accent);
+  transform-origin: left;
+  animation: intro-progress var(--intro-ms, 1500ms) linear both;
+}
+
+@keyframes intro-progress {
+  from { transform: scaleX(0); }
+}
+
+.intro.out {
+  opacity: 0;
+  transition: opacity 300ms steps(4, end);
+  pointer-events: none;
+}
+
+/* ----------------------------- the highlight ----------------------------- */
+/* Like selecting text with the mouse: a red block sweeps in behind the words,
+   holds for a moment, and sweeps out. Used on the board's headline and the
+   popup's job title once the intro has finished. */
+
+@keyframes highlight {
+  0% {
+    background-size: 0% 100%;
+    background-position: left center;
+  }
+  38% {
+    background-size: 100% 100%;
+    background-position: left center;
+    color: var(--on-accent);
+  }
+  64% {
+    background-size: 100% 100%;
+    background-position: right center;
+    color: var(--on-accent);
+  }
+  100% {
+    background-size: 0% 100%;
+    background-position: right center;
+  }
+}

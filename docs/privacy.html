@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job Tracker privacy policy</title>
+<meta name="claude:search" content="The privacy policy for the Job Tracker browser extension. It explains what the extension reads from job pages, that saved jobs stay in the browser on the user's own device, and that nothing is sent to any server. Set in black and white with a red accent, like a printed notice.">
+<style>
+/* VOICE: a plain, trustworthy notice; short sentences, nothing hidden.
+   IDEA: a printed darkroom notice pinned by the door.
+   PICTURE: the extension's own big block headline with its red full stop.
+   COLOUR and TYPE: black on white (white on black at night), one red; Chakra Petch headline, Geist Mono labels, system sans body.
+   LAYOUT: one calm column, numbered sections. */
+@import url("https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@700&family=Geist+Mono:wght@400&display=swap");
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#050505);--ink:light-dark(#0b0b0b,#ededea);--dim:light-dark(#5c5c5c,#9a9a96);--rule:light-dark(#e6e6e6,#222);--red:#e5352a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:720px;margin:0 auto;padding:clamp(28px,6vw,72px) 20px 64px}
+.tag{display:inline-flex;align-items:center;gap:8px;padding:5px 8px 4px 6px;background:var(--rule);font:400 12px/1 "Geist Mono",ui-monospace,monospace;text-transform:uppercase}
+.tag::before{content:"";width:8px;height:8px;background:var(--red)}
+h1{margin:22px 0 10px;font:700 clamp(44px,10vw,84px)/.86 "Chakra Petch","Arial Narrow",sans-serif;letter-spacing:-.04em;text-transform:uppercase;text-wrap:balance}
+h1 span{color:var(--red)}
+.meta{margin:0 0 36px;color:var(--dim);font:400 13px/1.4 "Geist Mono",ui-monospace,monospace;text-transform:uppercase}
+.meta b{color:var(--red);font-weight:400}
+section{display:grid;grid-template-columns:3.2em 1fr;gap:0 12px;padding:22px 0;border-top:1px solid var(--rule)}
+section .n{color:var(--red);font:400 13px/1.9 "Geist Mono",ui-monospace,monospace}
+h2{margin:0 0 6px;font:700 22px/1.1 "Chakra Petch","Arial Narrow",sans-serif;text-transform:uppercase;letter-spacing:-.01em}
+p{margin:0 0 10px;max-width:62ch}
+ul{margin:0 0 10px;padding-left:1.1em}
+li{margin:2px 0}
+.foot{margin-top:28px;padding-top:16px;border-top:1px solid var(--rule);color:var(--dim);font:400 12px/1.5 "Geist Mono",ui-monospace,monospace;text-transform:uppercase}
+@media(max-width:600px){section{grid-template-columns:1fr}section .n{margin-bottom:2px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <span class="tag">Job Tracker</span>
+  <h1>Privacy policy<span>.</span></h1>
+  <p class="meta"><b>[ Last updated ]</b> 9 December 2026 · applies to version 2.0 and later</p>
+
+  <section>
+    <span class="n">01.</span>
+    <div>
+      <h2>In short</h2>
+      <p>Job Tracker keeps your saved jobs in your own browser. It has no servers and no accounts, and it does not send your data to the developer or to anyone else.</p>
+    </div>
+  </section>
+
+  <section>
+    <span class="n">02.</span>
+    <div>
+      <h2>What it reads</h2>
+      <p>On the page you are viewing, Job Tracker checks whether the page is a job posting. If it is, it reads only:</p>
+      <ul>
+        <li>the job title,</li>
+        <li>the company name,</li>
+        <li>the location,</li>
+        <li>the link to the posting, and</li>
+        <li>the site's icon.</li>
+      </ul>
+      <p>It does not read form fields, passwords, messages, browsing history or anything else on the page.</p>
+    </div>
+  </section>
+
+  <section>
+    <span class="n">03.</span>
+    <div>
+      <h2>Where it is stored</h2>
+      <p>The jobs you save, their stages and your settings (day or night mode, and sites where you turned the save card off) are kept in the browser's local extension storage on your device. The developer cannot see them.</p>
+    </div>
+  </section>
+
+  <section>
+    <span class="n">04.</span>
+    <div>
+      <h2>What goes over the network</h2>
+      <p>Nothing is sent to the developer or to any third party. To show a company's icon next to a saved job, your browser loads that icon directly from the job site it came from, the same as when you visit that site. The extension's fonts are bundled inside it and are not downloaded from anywhere.</p>
+    </div>
+  </section>
+
+  <section>
+    <span class="n">05.</span>
+    <div>
+      <h2>Backups and exports</h2>
+      <p>A backup file (JSON) or a spreadsheet export (CSV) is created only when you click Backup or Export CSV, and it is saved to your own computer. What you do with that file is up to you.</p>
+    </div>
+  </section>
+
+  <section>
+    <span class="n">06.</span>
+    <div>
+      <h2>No tracking, no ads</h2>
+      <p>Job Tracker has no analytics, no advertising and no tracking of any kind, and it does not sell or share data.</p>
+    </div>
+  </section>
+
+  <section>
+    <span class="n">07.</span>
+    <div>
+      <h2>Deleting your data</h2>
+      <p>Remove any job from the list at any time. Uninstalling the extension deletes everything it stored in your browser.</p>
+    </div>
+  </section>
+
+  <section>
+    <span class="n">08.</span>
+    <div>
+      <h2>Changes and contact</h2>
+      <p>If this policy changes, the date at the top will change with it. For questions, use the support or contact link on Job Tracker's page in the Chrome Web Store or on Firefox Add-ons.</p>
+    </div>
+  </section>
+
+  <p class="foot">[ Job Tracker ] — every application, one board.</p>
+</main>
+</body>
+</html>

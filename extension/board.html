@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Job Tracker board</title>
+    <link rel="icon" href="icons/icon48.png" />
+    <script src="theme.js"></script>
+    <link rel="stylesheet" href="base.css" />
+    <link rel="stylesheet" href="board.css" />
+  </head>
+  <body>
+    <!-- The live background (fx.js): a darkroom under the safelight -->
+    <canvas class="fx" id="fx" aria-hidden="true"></canvas>
+
+    <header class="board-top">
+      <div class="board-title">
+        <h1 class="brand">Job Tracker</h1>
+        <p class="summary" id="summary"></p>
+      </div>
+
+      <div class="board-tools">
+        <input class="search" id="search" type="search" placeholder="Search title, company or location" aria-label="Search jobs" />
+        <button class="ghost" id="export-button" type="button">Export CSV</button>
+        <span class="backup-anchor" id="backup-slot"></span>
+        <button class="theme-toggle" id="theme-toggle" type="button">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" /></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8 8 0 0 1 9.8 4a8 8 0 1 0 10.2 10.2z" /></svg>
+        </button>
+      </div>
+
+      <p class="reminder" id="reminder" hidden>
+        <span id="reminder-text"></span>
+        <button class="link" id="reminder-button" type="button">Back up now</button>
+      </p>
+      <div class="pipeline" id="pipeline" hidden></div>
+      <p class="message" id="message" role="status" aria-live="polite"></p>
+    </header>
+
+    <main class="columns" id="columns" aria-label="Jobs by stage"></main>
+
+    <p class="board-empty" id="empty" hidden>
+      Nothing saved yet. Open a job posting and save it from the card that appears on the page, or from the toolbar icon. It will show up here.
+    </p>
+
+    <script src="intro.js"></script>
+    <script src="fx.js"></script>
+    <script src="shared.js"></script>
+    <script src="board.js"></script>
+  </body>
+</html>

@@ -1,0 +1,497 @@
+/* popup.css — layout for the toolbar popup. Colours, fonts, plates and shared
+   pieces (avatar, stage track, pipeline bar, stamp) live in base.css. */
+
+body {
+  width: 400px;
+  min-height: 300px;
+  padding: 8px;
+}
+
+/* ------------------------------- header ------------------------------- */
+/* A row of tags across the top, like a darkroom timer's display. */
+
+.top {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  margin-bottom: 8px;
+}
+
+.top .brand {
+  margin-right: auto;
+}
+
+.tabs {
+  display: flex;
+  gap: 3px;
+}
+
+.tab {
+  padding: 5px 8px 4px;
+  border: 0;
+  border-radius: 0;
+  background: var(--rule);
+  color: var(--ink);
+  font: 400 11px/1 var(--mono);
+  white-space: nowrap;
+  transition: background 120ms, color 120ms;
+}
+
+.tab:hover,
+.tab[aria-selected="true"] {
+  background: var(--ink);
+  color: var(--on-ink);
+}
+
+.count::before {
+  content: " (";
+}
+
+.count::after {
+  content: ")";
+}
+
+.count {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------------------------- site access bar --------------------------- */
+
+.access {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+  padding: 10px;
+}
+
+.access p {
+  flex: 1;
+  margin: 0;
+  text-transform: none;
+}
+
+.access-button {
+  flex: none;
+  padding: 6px 8px 5px;
+  border: 0;
+  border-radius: 0;
+  background: var(--accent);
+  color: var(--on-accent);
+  font: 600 11px/1 var(--mono);
+  white-space: nowrap;
+}
+
+/* -------------------------------- panels ------------------------------- */
+
+.panel {
+  padding: 12px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html.intro-done .panel:not([hidden]) {
+    animation: develop-in 420ms steps(5, end);
+  }
+
+  /* the job title gets the red highlight sweep once the intro is over */
+  html .title-input {
+    background-image: linear-gradient(var(--accent), var(--accent));
+    background-repeat: no-repeat;
+    background-position: left center;
+    background-size: 0% 100%;
+  }
+
+  html.intro-done .title-input {
+    animation: highlight 1.3s cubic-bezier(0.7, 0, 0.2, 1) 0.25s both;
+  }
+
+  @keyframes develop-in {
+    from {
+      opacity: 0;
+    }
+  }
+}
+
+.source-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 20px;
+  margin-bottom: 12px;
+}
+
+.source {
+  margin: 0;
+  color: var(--dim);
+}
+
+.source::before {
+  content: "→ ";
+  color: var(--accent);
+}
+
+.source[data-tone="warn"] {
+  color: var(--accent);
+}
+
+.source[data-tone="warn"]::before {
+  content: "[ ! ] ";
+}
+
+.source-row .stamp {
+  flex: none;
+}
+
+/* the job title is the headline */
+.record-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.record-head .avatar {
+  width: 44px;
+  height: 44px;
+  font-size: 24px;
+}
+
+.title-input {
+  display: block;
+  flex: 1;
+  min-width: 0;
+  margin: -3px -4px 0 -4px;
+  padding: 2px 4px;
+  border: 1px solid transparent;
+  border-radius: 0;
+  background: none;
+  color: var(--ink);
+  font: 700 27px/0.98 var(--display);
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  resize: none;
+  overflow: hidden;
+}
+
+/* the details are a numbered table */
+.facts {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  align-items: center;
+  margin-bottom: 14px;
+  counter-reset: fact;
+}
+
+.facts label,
+.facts input {
+  min-height: 29px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.facts label {
+  display: flex;
+  align-items: center;
+  color: var(--dim);
+}
+
+.facts label::before {
+  content: counter(fact, decimal-leading-zero) ".\00a0";
+  counter-increment: fact;
+  color: var(--accent);
+}
+
+.facts input {
+  width: 100%;
+  min-width: 0;
+  padding: 5px 4px 4px;
+  border-top: 1px solid transparent;
+  border-left: 1px solid transparent;
+  border-right: 1px solid transparent;
+  border-radius: 0;
+  background: none;
+  color: var(--ink);
+  text-overflow: ellipsis;
+}
+
+#field-url {
+  text-transform: none; /* a link must read exactly as it is */
+}
+
+.title-input:hover,
+.facts input:hover {
+  background: color-mix(in srgb, var(--rule) 45%, transparent);
+}
+
+.title-input:focus,
+.facts input:focus {
+  border-color: var(--accent);
+  background: var(--bg);
+  outline: none;
+}
+
+/* stage picker: five tags, the chosen one inverted */
+.stage {
+  margin: 0 0 12px;
+  padding: 0;
+  border: 0;
+}
+
+.stage legend {
+  margin-bottom: 6px;
+  padding: 0;
+  color: var(--dim);
+}
+
+.stage legend::before {
+  content: "04.\00a0";
+  color: var(--accent);
+}
+
+.stage-track {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 3px;
+}
+
+.stage-option {
+  position: relative;
+}
+
+.stage-option input {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.stage-option span {
+  display: block;
+  padding: 7px 2px 6px;
+  background: var(--rule);
+  color: var(--ink);
+  text-align: center;
+  transition: background 120ms, color 120ms;
+}
+
+.stage-option:hover span {
+  background: var(--rule-hi);
+}
+
+.stage-option input:checked + span {
+  background: var(--ink);
+  color: var(--on-ink);
+}
+
+.stage-option input:checked + span::before {
+  content: "■ ";
+  color: var(--accent);
+}
+
+.stage-option input:focus-visible + span {
+  outline: 1px solid var(--ink);
+  outline-offset: 1px;
+}
+
+.stage-option input:disabled + span {
+  opacity: 0.45;
+}
+
+#save-message {
+  margin-top: 8px;
+}
+
+/* ------------------------------ saved list ----------------------------- */
+
+.panel .pipeline {
+  margin-bottom: 10px;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  margin-bottom: 8px;
+}
+
+.filters:empty {
+  display: none;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 7px 4px;
+  border: 0;
+  border-radius: 0;
+  background: var(--rule);
+  color: var(--ink);
+  font: 400 11px/1 var(--mono);
+  transition: background 120ms, color 120ms;
+}
+
+.chip[data-status]::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  background: var(--st);
+}
+
+.chip b {
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.chip b::before {
+  content: "(";
+}
+
+.chip b::after {
+  content: ")";
+}
+
+.chip:hover {
+  background: var(--rule-hi);
+}
+
+.chip[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--on-ink);
+}
+
+.chip[aria-pressed="true"]::before {
+  background: var(--on-ink);
+}
+
+.search {
+  width: 100%;
+  margin-bottom: 4px;
+  padding: 7px 8px 6px;
+  border: 1px solid var(--rule);
+  border-radius: 0;
+  background: var(--bg);
+}
+
+.search:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+
+/* numbered rows: 01. 02. 03. */
+.jobs {
+  max-height: 344px;
+  margin: 0 -12px;
+  padding: 0 12px;
+  overflow-y: auto;
+  list-style: none;
+  counter-reset: job;
+}
+
+.job {
+  display: flex;
+  gap: 10px;
+  padding: 11px 0 10px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.job::before {
+  content: counter(job, decimal-leading-zero) ".";
+  counter-increment: job;
+  flex: none;
+  width: 22px;
+  padding-top: 2px;
+  color: var(--faint);
+}
+
+.job:hover::before {
+  color: var(--accent);
+}
+
+.job-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.job-title {
+  color: var(--ink);
+  font: 700 16px/1 var(--display);
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+a.job-title:hover {
+  color: var(--accent);
+}
+
+a.job-title::after {
+  content: " ↗";
+  color: var(--accent);
+  font: 400 11px/1 var(--mono);
+}
+
+.job-sub {
+  margin: 4px 0 0;
+  color: var(--dim);
+  overflow-wrap: anywhere;
+}
+
+.job-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 22px;
+  margin-top: 8px;
+}
+
+.empty {
+  margin: 24px 8px;
+  color: var(--dim);
+  text-align: center;
+}
+
+.empty::before {
+  content: "[ EMPTY ]";
+  display: block;
+  margin-bottom: 6px;
+  color: var(--accent);
+}
+
+.list-footer {
+  margin-top: 10px;
+}
+
+.muted-note {
+  margin: 0 0 8px;
+  color: var(--dim);
+}
+
+.footer-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 3px;
+}
+
+.footer-row .message {
+  margin-right: auto;
+}
+
+#board-button::after {
+  content: " ↗";
+  color: var(--accent);
+}
+
+#board-button:hover::after {
+  color: inherit;
+}
+
+#backup-panel-slot .backup-panel {
+  margin-top: 8px;
+}
